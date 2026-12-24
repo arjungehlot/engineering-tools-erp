@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Install packages",
+      "type": "shell",
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Start on phone (Expo Go)",
+      "type": "shell",
+      "command": "npx expo start",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Open in browser",
+      "type": "shell",
+      "command": "npm run web",
+      "problemMatcher": []
+    }
+  ]
+}
