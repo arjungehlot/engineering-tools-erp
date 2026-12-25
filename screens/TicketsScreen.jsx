@@ -6,7 +6,8 @@ import { ENGINEER, clock } from '../data';
 import { s } from '../styles';
 import { useLang } from '../i18n';
 import { useData } from '../store';
-import { Btn } from '../components/ui';
+import { Btn, Row, Photo } from '../components/ui';
+import { PHOTOS, MACHINE_PHOTO } from '../photos';
 
 const TICKET_BTN = {
   new: { icon: '▶️', color: C.blue },
@@ -23,6 +24,7 @@ export default function TicketsScreen({ role }) {
   if (!isAdmin && !dayStart) {
     return (
       <View style={s.center}>
+        <Photo source={PHOTOS.tickets} icon="🛠️" iconSize={40} style={{ alignSelf: 'stretch', height: 180, borderRadius: 16, marginBottom: 10 }} />
         <Text style={s.hint}>🌅 {clock()}</Text>
         <Btn icon="▶️" color={C.green} onPress={startDay} style={s.dayBtn} />
       </View>
@@ -34,9 +36,10 @@ export default function TicketsScreen({ role }) {
       {dayStart && <Text style={[s.hint, { textAlign: 'center' }]}>👤 {ENGINEER}   🌅 {dayStart}</Text>}
       {list.map((x) => (
         <View key={x.id} style={s.card}>
-          <Text style={s.name}>{x.customer}</Text>
-          <Text style={s.sub}>⚙️ {x.machine} {x.issue}</Text>
-          {isAdmin && <Text style={s.sub}>👤 {x.engineer}</Text>}
+          <Row
+            photo={MACHINE_PHOTO[x.machine]} icon="⚙️" color={C.blue} title={x.customer}
+            lines={[x.machine + ' ' + x.issue, isAdmin && '👤 ' + x.engineer]}
+          />
           <View style={[s.row, { marginTop: 8 }]}>
             {x.times.going && <Text style={s.time}>▶️ {x.times.going}</Text>}
             {x.times.reached && <Text style={s.time}>📍 {x.times.reached}</Text>}

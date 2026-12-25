@@ -5,7 +5,8 @@ import { C } from '../theme';
 import { s } from '../styles';
 import { useLang } from '../i18n';
 import { useData } from '../store';
-import { Btn } from '../components/ui';
+import { Btn, Row } from '../components/ui';
+import { PRODUCT_PHOTO } from '../photos';
 
 const JOB_LOOK = {
   running: { icon: '▶️', color: C.green },
@@ -28,17 +29,13 @@ export default function PlanningScreen() {
           const look = JOB_LOOK[j.status];
           const busy = machineBusy(j.machine);
           return (
-            <View key={j.id} style={[s.card, { borderColor: look.color, alignItems: 'stretch' }]}>
-              <View style={[s.row, { alignItems: 'center' }]}>
-                <Text style={{ fontSize: 38, marginRight: 12 }}>{look.icon}</Text>
-                <View style={{ flex: 1 }}>
-                  <Text style={s.hText}>{j.product} × {j.qty}</Text>
-                  <Text style={s.sub}>🏢 {j.customer}</Text>
-                  <Text style={s.sub}>⚙️ {j.machine}   ⏱️ {j.hours}h</Text>
-                </View>
-                <Text style={{ fontSize: 32 }}>{j.priority === 'high' ? '🔥' : '➖'}</Text>
-              </View>
-              <Text style={[s.sub, { color: C.text, marginTop: 8 }]}>{j.route.join(' → ')}</Text>
+            <View key={j.id} style={[s.card, { borderLeftWidth: 4, borderLeftColor: look.color }]}>
+              <Row
+                photo={PRODUCT_PHOTO[j.product]} icon="⚙️" title={j.product + ' × ' + j.qty}
+                lines={['🏢 ' + j.customer, '⚙️ ' + j.machine + '   ⏱️ ' + j.hours + 'h']}
+                right={<Text style={s.stepIcon}>{look.icon}{j.priority === 'high' ? ' 🔥' : ''}</Text>}
+              />
+              <Text style={[s.sub, { color: C.text, marginTop: 6 }]}>{j.route.join(' → ')}</Text>
               <View style={s.bar}>
                 <View style={[s.fill, { width: j.done + '%', backgroundColor: look.color }]} />
               </View>

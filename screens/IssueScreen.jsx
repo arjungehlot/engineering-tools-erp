@@ -5,7 +5,8 @@ import { C } from '../theme';
 import { s } from '../styles';
 import { useLang } from '../i18n';
 import { useData } from '../store';
-import { Btn, Tile, Stepper, BackRow } from '../components/ui';
+import { Btn, Tile, Row, Stepper, BackRow } from '../components/ui';
+import { ITEM_PHOTO } from '../photos';
 
 export default function IssueScreen({ role }) {
   const { t, sayDone } = useLang();
@@ -23,7 +24,8 @@ export default function IssueScreen({ role }) {
         <View style={s.grid}>
           {items.map((it) => (
             <Tile
-              key={it.binNo} icon={it.photo} label={it.binNo} color={C.blue} height={130}
+              key={it.binNo} icon={it.photo} label={it.binNo} sub={it.name + ' • ' + it.stock} color={C.blue}
+              photo={ITEM_PHOTO[it.name]} cols={2} height={128}
               badge={it.stock < it.min ? '⚠️' : null}
               onPress={() => { setBinNo(it.binNo); setQty(1); }}
             />
@@ -39,16 +41,18 @@ export default function IssueScreen({ role }) {
   return (
     <View style={s.page}>
       <View style={s.card}>
-        <Text style={s.name}>{bin.photo} {bin.name}</Text>
-        <Text style={s.info}>📦 {bin.binNo}</Text>
-        <Text style={[s.stock, low && { color: C.red }]}>{low ? '⚠️ ' : ''}{bin.stock}</Text>
+        <Row
+          photo={ITEM_PHOTO[bin.name]} icon={bin.photo} color={C.blue} size={72}
+          title={bin.name} lines={['📦 ' + bin.binNo]}
+          right={<Text style={[s.stock, low && { color: C.red }]}>{low ? '⚠️ ' : ''}{bin.stock}</Text>}
+        />
       </View>
 
       {/* Both roles see date, quantity and supplier. Only the admin sees who issued. */}
       <ScrollView style={{ flex: 1 }}>
         {rows.map((h, i) => (
-          <View key={rows.length - i} style={[s.hRow, { backgroundColor: h.type === 'in' ? '#e8f5e9' : '#fff3e0' }]}>
-            <Text style={{ fontSize: 32, marginRight: 12 }}>{h.type === 'in' ? '⬇️' : '⬆️'}</Text>
+          <View key={rows.length - i} style={[s.hRow, { backgroundColor: h.type === 'in' ? C.softGreen : C.softYellow }]}>
+            <Text style={{ fontSize: 18, marginRight: 10 }}>{h.type === 'in' ? '⬇️' : '⬆️'}</Text>
             <View>
               <Text style={s.hText}>{h.date}   {h.qty}</Text>
               {h.type === 'in' && <Text style={s.sub}>🏭 {h.supplier}</Text>}
@@ -63,7 +67,7 @@ export default function IssueScreen({ role }) {
         <View style={{ alignItems: 'center' }}>
           <Stepper value={bin.stock ? qty : 0} min={bin.stock ? 1 : 0} max={bin.stock} color={C.blue} onChange={setQty} big />
           <Btn
-            icon="✔️" label={t.done} color={C.green} disabled={bin.stock === 0} style={{ width: '94%' }}
+            icon="✔️" label={t.done} color={C.green} disabled={bin.stock === 0} style={{ alignSelf: 'stretch', marginHorizontal: 10 }}
             onPress={() => { if (issueStock(binNo, qty)) { sayDone(); setQty(1); } }}
           />
         </View>

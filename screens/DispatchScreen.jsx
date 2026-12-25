@@ -5,7 +5,8 @@ import { C } from '../theme';
 import { s } from '../styles';
 import { useLang } from '../i18n';
 import { useData } from '../store';
-import { Btn, BackRow } from '../components/ui';
+import { Btn, Row, BackRow } from '../components/ui';
+import { PRODUCT_PHOTO } from '../photos';
 
 const DISPATCH_STEPS = [
   { key: 'pack', icon: '📋', who: '📦' },
@@ -29,9 +30,10 @@ export default function DispatchScreen() {
             key={x.id} accessibilityRole="button" onPress={() => setOpenId(x.id)}
             style={[s.card, { borderColor: x.damage ? C.red : x.step === LAST ? C.green : C.yellow }]}
           >
-            <Text style={s.name}>{x.customer}</Text>
-            <Text style={s.sub}>📦 {x.product} × {x.qty}</Text>
-            <Text style={s.info}>{x.damage ? '💥' : DISPATCH_STEPS[x.step].icon} {t[DISPATCH_STEPS[x.step].key]}</Text>
+            <Row
+              photo={PRODUCT_PHOTO[x.product]} icon="📦" title={x.customer}
+              lines={[x.product + ' × ' + x.qty, (x.damage ? '💥' : DISPATCH_STEPS[x.step].icon) + ' ' + t[DISPATCH_STEPS[x.step].key]]}
+            />
           </TouchableOpacity>
         ))}
       </ScrollView>
@@ -47,17 +49,16 @@ export default function DispatchScreen() {
     <View style={s.page}>
       <ScrollView>
         <View style={s.card}>
-          <Text style={s.name}>{d.customer}</Text>
-          <Text style={s.sub}>📦 {d.product} × {d.qty}</Text>
+          <Row photo={PRODUCT_PHOTO[d.product]} icon="📦" title={d.customer} lines={[d.product + ' × ' + d.qty]} size={72} />
         </View>
         {DISPATCH_STEPS.map((st, i) => {
           const reached = i <= d.step;
           const color = !reached ? C.line : d.damage && i === LAST ? C.red : C.green;
           return (
             <View key={st.key} style={[s.step, { borderColor: color, opacity: reached ? 1 : 0.4 }]}>
-              <Text style={{ fontSize: 34 }}>{i < d.step ? '✅' : d.damage && i === LAST ? '💥' : st.icon}</Text>
+              <Text style={s.stepIcon}>{i < d.step ? '✅' : d.damage && i === LAST ? '💥' : st.icon}</Text>
               <Text style={s.name}>{t[st.key]}</Text>
-              <Text style={{ fontSize: 34 }}>{st.who}</Text>
+              <Text style={s.stepIcon}>{st.who}</Text>
             </View>
           );
         })}
@@ -67,7 +68,7 @@ export default function DispatchScreen() {
           </View>
         )}
         {/* damage report goes to Accounts */}
-        {d.damage && <View style={s.alert}><Text style={{ fontSize: 34 }}>💥 → 🧮 🔔</Text></View>}
+        {d.damage && <View style={s.alert}><Text style={s.stepIcon}>💥 → 🧮 🔔</Text></View>}
       </ScrollView>
       {d.step < LAST ? (
         <Btn icon="➡️" color={C.green} onPress={advance} />

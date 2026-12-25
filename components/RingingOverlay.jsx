@@ -30,17 +30,17 @@ export default function RingingOverlay({ visit, onAccept, onLater }) {
   return (
     <Modal visible animationType="slide" onRequestClose={onLater}>
       <ScrollView style={s.page} contentContainerStyle={s.ringPage}>
-        <Animated.Text style={{ fontSize: 100, transform: [{ scale: pulse }] }}>🔔</Animated.Text>
+        <Animated.Text style={{ fontSize: 56, transform: [{ scale: pulse }] }}>🔔</Animated.Text>
         <Text style={s.hint}>{deptOf(visit).label} • {deptOf(visit).head}</Text>
         <Text style={s.bigName}>{typeOf(visit).icon} {visit.name}</Text>
         <Text style={s.hint}>{visit.company ? visit.company + '   ' : ''}⏱️ {seconds}s</Text>
-        <Text style={{ fontSize: 36, marginTop: 14 }}>📍</Text>
+        <Text style={{ fontSize: 22, marginTop: 10 }}>📍</Text>
         {PLACES.map((p) => (
           <TouchableOpacity
             key={p} accessibilityRole="button" onPress={() => setPlace(p)}
             style={[s.place, { backgroundColor: place === p ? C.blue : C.white }]}
           >
-            <Text style={{ color: place === p ? C.white : C.blue, fontSize: 18 }}>{p}</Text>
+            <Text style={{ color: place === p ? C.white : C.blue, fontSize: 14 }}>{p}</Text>
           </TouchableOpacity>
         ))}
         <View style={[s.around, { width: '100%' }]}>

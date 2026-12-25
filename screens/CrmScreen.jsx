@@ -5,7 +5,8 @@ import { STAGES } from '../data';
 import { s } from '../styles';
 import { useLang } from '../i18n';
 import { useData } from '../store';
-import { Btn } from '../components/ui';
+import { Btn, Row } from '../components/ui';
+import { PRODUCT_PHOTO } from '../photos';
 
 const SOURCE = { email: '✉️', whatsapp: '💬', phone: '📱', web: '🌐' };
 
@@ -20,11 +21,10 @@ export default function CrmScreen() {
           const next = STAGES[l.stage + 1];
           return (
             <View key={l.id} style={s.card}>
-              <Text style={s.name}>{SOURCE[l.source]} {l.company}</Text>
-              <Text style={s.sub}>{l.product} × {l.qty}</Text>
-              <View style={[s.around, { width: '100%' }]}>
+              <Row photo={PRODUCT_PHOTO[l.product]} icon="⚙️" title={SOURCE[l.source] + ' ' + l.company} lines={[l.product + ' × ' + l.qty]} />
+              <View style={s.around}>
                 {STAGES.map((st, i) => (
-                  <Text key={st.key} style={{ fontSize: 34, opacity: i <= l.stage ? 1 : 0.25 }}>{st.icon}</Text>
+                  <Text key={st.key} style={{ fontSize: 20, opacity: i <= l.stage ? 1 : 0.25 }}>{st.icon}</Text>
                 ))}
               </View>
               <Btn icon={next.icon} color={next.color} style={s.wide} onPress={() => { if (advanceLead(l)) sayDone(); }} />

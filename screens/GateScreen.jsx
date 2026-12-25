@@ -5,7 +5,8 @@ import { C } from '../theme';
 import { s } from '../styles';
 import { useLang } from '../i18n';
 import { useData } from '../store';
-import { Btn } from '../components/ui';
+import { Btn, Photo } from '../components/ui';
+import { PHOTOS } from '../photos';
 
 const GATE_STEPS = [
   { key: 'invoice', icon: '🧾' },
@@ -35,7 +36,8 @@ export default function GateScreen() {
   if (!scanned) {
     return (
       <View style={s.center}>
-        <Btn icon="🔳" color={C.blue} onPress={() => setScanned(true)} style={{ width: '90%', height: 130 }} />
+        <Photo source={PHOTOS.delivery} icon="🚚" iconSize={40} style={{ alignSelf: 'stretch', height: 180, borderRadius: 16, marginBottom: 10 }} />
+        <Btn icon="🔳" color={C.blue} onPress={() => setScanned(true)} style={{ alignSelf: 'stretch', height: 60 }} />
         <Text style={s.hint}>PO-{po.no}</Text>
       </View>
     );
@@ -53,11 +55,11 @@ export default function GateScreen() {
     <View style={s.page}>
       <View style={s.around}>
         {GATE_STEPS.map((x, i) => (
-          <Text key={x.key} style={{ fontSize: 40, opacity: i > step ? 0.3 : 1 }}>{i < step ? '✅' : x.icon}</Text>
+          <Text key={x.key} style={{ fontSize: 24, opacity: i > step ? 0.3 : 1 }}>{i < step ? '✅' : x.icon}</Text>
         ))}
       </View>
       <View style={s.photoBox}>
-        <Text style={{ fontSize: taken ? 90 : 60 }}>{taken ? '🖼️' : cur.icon}</Text>
+        <Text style={{ fontSize: taken ? 56 : 40 }}>{taken ? '🖼️' : cur.icon}</Text>
       </View>
       {taken ? (
         <View style={s.row}>
